@@ -1,0 +1,12 @@
+{
+  "hook": "Você já pensou no que acontece quando o cliente clica em \"pagar\" duas vezes e o sistema não responde? Neste vídeo, explico a diferença entre idempotência e concorrência, dois problemas que todo desenvolvedor precisa dominar ao desenhar APIs.",
+  "points": [
+    "Por que um clique duplo pode gerar duas cobranças",
+    "O que é uma operação idempotente e como o design da API ajuda",
+    "Como a concorrência causa problemas como saldo negativo",
+    "Como usar uma restrição UNIQUE e transações atômicas para proteger os dados"
+  ],
+  "takeaway": "Use chaves de idempotência em operações que criam ou cobram, e deixe o banco de dados garantir a consistência.",
+  "cta": "Qual card de duplicação você já enfrentou em produção? Deixe nos comentários!",
+  "hashtags": ["#engenhariadesoftware", "#apis", "#idempotencia", "#concorrencia", "#backend", "#desenvolvimento"]
+}

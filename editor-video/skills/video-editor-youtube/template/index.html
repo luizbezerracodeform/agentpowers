@@ -1,0 +1,298 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #1E2130; }
+  :root {
+    --purple: #6F55C7; --purple-soft: #EEEAFA;
+    --blue: #2B78C9;   --blue-soft: #E6F0FB;
+    --red: #CF4A4A;    --red-soft: #FBEAEA;
+    --ink: #1E2130; --muted: #6B7280; --line: #E3E6EE; --panel: #F5F6FA;
+  }
+  #presenter { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; object-fit: cover; }
+  #divider { position: absolute; left: 959px; top: 0; width: 2px; height: 1080px; background: var(--line); }
+  #panel { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; background: var(--panel); overflow: hidden; }
+  #tag { position: absolute; left: 90px; top: 64px; font-weight: 700; font-size: 22px; letter-spacing: 0.16em; color: var(--muted); }
+  #progress { position: absolute; left: 0; bottom: 0; width: 960px; height: 6px; background: var(--purple); transform-origin: left center; }
+
+  .scene { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; }
+  .in { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; padding: 150px 90px 120px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font-weight: 700; font-size: 24px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px; }
+  h2 { margin: 0 0 34px; font-weight: 900; font-size: 66px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); }
+  p { margin: 0; font-weight: 400; font-size: 34px; line-height: 1.4; color: var(--muted); }
+  .card { background: #fff; border-radius: 28px; box-shadow: 0 12px 40px rgba(30,33,48,0.08); padding: 36px 40px; box-sizing: border-box; }
+  .pill { display: inline-block; border-radius: 999px; padding: 12px 26px; font-weight: 700; font-size: 30px; }
+  .p-purple { color: var(--purple); background: var(--purple-soft); }
+  .p-blue { color: var(--blue); background: var(--blue-soft); }
+  .p-red { color: var(--red); background: var(--red-soft); }
+  .row { display: flex; align-items: center; gap: 28px; }
+  .label { font-weight: 700; font-size: 28px; color: var(--ink); }
+  .sub { font-weight: 400; font-size: 24px; color: var(--muted); margin-top: 6px; }
+  .arrow { height: 6px; background: var(--muted); border-radius: 3px; position: relative; flex: 1; transform-origin: left center; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -7px; width: 0; height: 0; border-left: 16px solid var(--muted); border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .check { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 26px; flex-shrink: 0; }
+  .c-purple { background: var(--purple); }
+  .c-blue { background: var(--blue); }
+  .c-red { background: var(--red); }
+  .item { display: flex; align-items: center; gap: 26px; font-weight: 700; font-size: 36px; color: var(--ink); }
+  .big { font-weight: 900; font-size: 120px; line-height: 1; letter-spacing: -0.03em; }
+  .mono { font-family: "Inter", sans-serif; font-weight: 700; font-size: 26px; color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="322.6" data-width="1920" data-height="1080">
+
+  <video id="presenter" class="clip" src="assets/presenter.mp4" data-start="0" data-duration="322.6" data-has-audio="true" data-track-index="0" playsinline></video>
+  <div id="divider"></div>
+
+  <div id="panel">
+    <div id="tag">IDEMPOTÊNCIA × CONCORRÊNCIA</div>
+    <div id="progress"></div>
+
+    <div class="scene clip" id="s0" data-start="0.2" data-duration="11.46" data-track-index="1"><div class="in" id="s0in">
+      <div class="kicker">Engenharia e arquitetura</div>
+      <h2 style="font-size:96px;line-height:1.02"><span id="s0a" style="color:var(--purple)">Idempotência</span><br><span id="s0x" style="color:var(--muted);font-weight:700;font-size:56px">e</span><br><span id="s0b" style="color:var(--blue)">Concorrência</span></h2>
+      <p id="s0p">Duas ideias que todo desenvolvedor precisa dominar</p>
+      <div class="row" style="margin-top:56px"><span id="s0c1" class="pill p-purple">repetição</span><span id="s0c2" class="pill p-blue">simultaneidade</span></div>
+    </div></div>
+
+    <div class="scene clip" id="s1" data-start="11.66" data-duration="15.85" data-track-index="1"><div class="in" id="s1in">
+      <div class="kicker">O problema</div>
+      <h2>Clicou, travou,<br>clicou de novo.</h2>
+      <div class="row" style="margin-top:30px">
+        <div id="s1cli" class="card" style="width:250px;text-align:center"><div class="label">Cliente</div><div style="margin-top:18px;display:inline-block;background:var(--purple);color:#fff;border-radius:16px;padding:16px 22px;font-weight:700;font-size:28px">PAGAR</div></div>
+        <div id="s1ar1" class="arrow" style="min-width:90px"></div>
+        <div id="s1srv" class="card" style="width:250px;text-align:center"><div class="label">Servidor</div><div id="s1wait" class="sub" style="font-size:26px">processando…</div></div>
+      </div>
+      <p id="s1nr" style="margin-top:44px;font-size:30px">Nenhum retorno na tela.</p>
+      <div class="row" id="s1again" style="margin-top:30px"><span class="pill p-red">clica de novo</span></div>
+    </div></div>
+
+    <div class="scene clip" id="s2" data-start="27.51" data-duration="15.27" data-track-index="1"><div class="in" id="s2in">
+      <div class="kicker" style="color:var(--red)">O resultado</div>
+      <h2>Duas cobranças.</h2>
+      <div id="s2c1" class="card row" style="justify-content:space-between;border-left:10px solid var(--red)"><div><div class="label">Cobrança #1</div><div class="sub">R$ 80,00</div></div><span class="pill p-red">cobrada</span></div>
+      <div id="s2c2" class="card row" style="justify-content:space-between;margin-top:26px;border-left:10px solid var(--red)"><div><div class="label">Cobrança #2</div><div class="sub">R$ 80,00</div></div><span class="pill p-red">cobrada</span></div>
+      <div id="s2fix" class="row" style="margin-top:56px"><span class="pill p-purple">A solução começa no design da API</span></div>
+    </div></div>
+
+    <div class="scene clip" id="s3" data-start="42.78" data-duration="15.91" data-track-index="1"><div class="in" id="s3in">
+      <div class="kicker">Operação idempotente</div>
+      <h2>Uma ação repetida<br>não muda o resultado.</h2>
+      <div id="s3a" class="item" style="margin-top:24px"><span class="check c-purple">✓</span>Mesma requisição, mesmo retorno</div>
+      <div id="s3b" class="item" style="margin-top:34px"><span class="check c-purple">✓</span>Já é desenhada no design da API</div>
+      <div id="s3c" class="item" style="margin-top:34px"><span class="check c-purple">✓</span>Vale para operações que criam ou cobram</div>
+    </div></div>
+
+    <div class="scene clip" id="s4" data-start="58.69" data-duration="10.10" data-track-index="1"><div class="in" id="s4in">
+      <div class="kicker">Analogia</div>
+      <h2>Aperta dez vezes.<br>Sobe uma vez.</h2>
+      <div class="row" style="align-items:flex-end;gap:60px;margin-top:20px">
+        <div style="position:relative;width:300px;height:520px;background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(30,33,48,0.08)">
+          <div id="s4lift" style="position:absolute;left:40px;width:220px;height:100px;background:var(--purple-soft);border:4px solid var(--purple);border-radius:18px;box-sizing:border-box;bottom:20px"></div>
+          <div style="position:absolute;left:18px;top:18px;font-weight:700;color:var(--muted);font-size:22px">5º andar</div>
+        </div>
+        <div style="width:330px">
+          <div class="card" style="text-align:center"><div class="sub">cliques no botão</div><div id="s4count" class="big" style="color:var(--purple)">0</div></div>
+          <div id="s4res" class="card" style="margin-top:26px;text-align:center"><div class="sub">viagens do elevador</div><div class="big" style="color:var(--blue)">1</div></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="scene clip" id="s5" data-start="68.79" data-duration="40.91" data-track-index="1"><div class="in" id="s5in">
+      <div class="kicker">Como funciona</div>
+      <h2 style="font-size:58px">Mesma chave, mesma resposta.</h2>
+      <div id="s5r1" class="card row" style="gap:20px"><span class="pill p-purple">requisição #1</span><span class="mono">chave: abc-123</span></div>
+      <div id="s5q" class="card" style="margin-top:22px;text-align:center"><div class="label">A chave já existe?</div></div>
+      <div class="row" style="margin-top:22px;align-items:stretch;gap:24px">
+        <div id="s5no" class="card" style="flex:1"><span class="pill p-blue">Não</span><div class="sub" style="color:var(--ink);margin-top:14px;font-weight:700">Processa e guarda o resultado</div></div>
+        <div id="s5yes" class="card" style="flex:1"><span class="pill p-purple">Sim</span><div class="sub" style="color:var(--ink);margin-top:14px;font-weight:700">Devolve o resultado salvo</div></div>
+      </div>
+      <div id="s5r2" class="row" style="margin-top:26px;gap:20px"><span class="pill p-purple">requisição #2</span><span class="mono">chave: abc-123</span><span id="s5rep" class="pill p-blue" style="margin-left:auto">mesmo retorno</span></div>
+    </div></div>
+
+    <div class="scene clip" id="s6" data-start="109.70" data-duration="21.34" data-track-index="1"><div class="in" id="s6in">
+      <div class="kicker">Concorrência</div>
+      <h2>Duas execuções,<br>o mesmo dado.</h2>
+      <div class="row" style="margin-top:20px;align-items:center">
+        <div id="s6r1" class="card" style="width:260px;text-align:center"><span class="pill p-purple">requisição A</span></div>
+        <div id="s6r2" class="card" style="width:260px;text-align:center;margin-left:auto"><span class="pill p-purple">requisição B</span></div>
+      </div>
+      <div id="s6arrows" style="height:120px;position:relative"><div class="arrow" style="position:absolute;left:120px;top:20px;width:240px;flex:none"></div><div class="arrow" style="position:absolute;right:120px;top:20px;width:240px;flex:none;transform:scaleX(-1)"></div></div>
+      <div id="s6db" class="card" style="text-align:center"><div class="label">Mesmo registro no banco</div><div class="sub">o saldo da conta</div></div>
+    </div></div>
+
+    <div class="scene clip" id="s7" data-start="131.10" data-duration="24.81" data-track-index="1"><div class="in" id="s7in">
+      <div class="kicker">Exemplo</div>
+      <h2>Saldo de R$ 100.</h2>
+      <div id="s7bal" class="card" style="text-align:center;padding:54px"><div class="sub">saldo da conta</div><div class="big" style="color:var(--ink)">R$ 100</div></div>
+      <div class="row" style="margin-top:44px;gap:30px">
+        <div id="s7w1" class="card" style="flex:1;text-align:center"><div class="sub">saque</div><div class="label" style="font-size:40px">R$ 80</div></div>
+        <div id="s7w2" class="card" style="flex:1;text-align:center"><div class="sub">saque</div><div class="label" style="font-size:40px">R$ 80</div></div>
+      </div>
+      <p id="s7note" style="margin-top:40px">Ao mesmo tempo.</p>
+    </div></div>
+
+    <div class="scene clip" id="s8" data-start="155.91" data-duration="17.65" data-track-index="1"><div class="in" id="s8in">
+      <div class="kicker">Comparação</div>
+      <h2>Sem tratamento × com tratamento</h2>
+      <div class="row" style="gap:30px;align-items:stretch">
+        <div id="s8bad" class="card" style="flex:1;border-top:10px solid var(--red)">
+          <span class="pill p-red">sem tratar</span>
+          <div class="big" style="color:var(--red);font-size:74px;margin-top:30px;white-space:nowrap">−R$ 60</div>
+          <div class="sub" style="font-size:28px;color:var(--ink);margin-top:14px">saldo negativo: sacou 2 vezes</div>
+        </div>
+        <div id="s8good" class="card" style="flex:1;border-top:10px solid var(--blue)">
+          <span class="pill p-blue">com tratamento</span>
+          <div class="big" style="color:var(--blue);font-size:74px;margin-top:30px;white-space:nowrap">R$ 20</div>
+          <div class="sub" style="font-size:28px;color:var(--ink);margin-top:14px">só uma passa; a outra é recusada</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="scene clip" id="s9" data-start="173.56" data-duration="41.14" data-track-index="1"><div class="in" id="s9in">
+      <div class="kicker" style="color:var(--blue)">Solução para concorrência</div>
+      <h2>Deixe o banco<br>ser o árbitro.</h2>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="row" style="background:var(--purple-soft);padding:24px 36px;gap:30px"><span class="label" style="flex:1">chave_resgate</span><span class="label" style="width:240px">status</span></div>
+        <div id="s9r1" class="row" style="padding:28px 36px;gap:30px;border-top:2px solid var(--line)"><span class="mono" style="flex:1">abc-123</span><span class="pill p-blue">gravado ✓</span></div>
+        <div id="s9r2" class="row" style="padding:28px 36px;gap:30px;border-top:2px solid var(--line)"><span class="mono" style="flex:1">abc-123</span><span class="pill p-red">UNIQUE ✗</span></div>
+      </div>
+      <p id="s9p" style="margin-top:34px">Restrição UNIQUE na coluna de chave: o segundo resgate não passa.</p>
+    </div></div>
+
+    <div class="scene clip" id="s10" data-start="214.70" data-duration="22.92" data-track-index="1"><div class="in" id="s10in">
+      <div class="kicker">Serialização</div>
+      <h2>Sem janela entre<br>verificar e gravar.</h2>
+      <div class="row" style="gap:24px;margin-top:30px">
+        <div id="s10a" class="card" style="width:200px;text-align:center"><span class="pill p-purple">1ª</span><div class="sub" style="margin-top:10px">grava</div></div>
+        <div id="s10b" class="card" style="width:200px;text-align:center"><span class="pill p-purple">2ª</span><div class="sub" style="margin-top:10px">aguarda</div></div>
+        <div id="s10db" class="card" style="flex:1;text-align:center"><div class="label">Banco</div></div>
+      </div>
+      <p id="s10p" style="margin-top:44px">Se a segunda colidir, o banco avisa e devolve o resultado da primeira.</p>
+    </div></div>
+
+    <div class="scene clip" id="s11" data-start="237.62" data-duration="21.02" data-track-index="1"><div class="in" id="s11in">
+      <div class="kicker">Transação atômica</div>
+      <h2>Tudo ou nada.</h2>
+      <div id="s11box" class="card" style="border:4px dashed var(--purple);box-shadow:none;background:var(--purple-soft)">
+        <div class="item" style="font-size:32px"><span class="check c-purple">1</span>grava a chave</div>
+        <div class="item" style="font-size:32px;margin-top:22px"><span class="check c-purple">2</span>grava o efeito (saque)</div>
+      </div>
+      <div class="row" style="margin-top:40px;gap:30px;align-items:stretch">
+        <div id="s11ok" class="card" style="flex:1"><span class="pill p-blue">sucesso</span><div class="sub" style="color:var(--ink);margin-top:14px;font-weight:700">tudo é gravado</div></div>
+        <div id="s11fail" class="card" style="flex:1"><span class="pill p-red">falha</span><div class="sub" style="color:var(--ink);margin-top:14px;font-weight:700">nada é gravado</div></div>
+      </div>
+    </div></div>
+
+    <div class="scene clip" id="s12" data-start="258.64" data-duration="20.62" data-track-index="1"><div class="in" id="s12in">
+      <div class="kicker">Recapitulando</div>
+      <h2>Dois problemas,<br>duas ferramentas.</h2>
+      <div id="s12a" class="card" style="border-top:10px solid var(--purple)"><div class="label" style="color:var(--purple)">Idempotência</div><div class="sub" style="color:var(--ink);font-size:30px;margin-top:10px">repetição: a chave devolve o primeiro resultado</div></div>
+      <div id="s12b" class="card" style="border-top:10px solid var(--purple);margin-top:26px"><div class="label" style="color:var(--purple)">Concorrência</div><div class="sub" style="color:var(--ink);font-size:30px;margin-top:10px">simultaneidade: unique + transação no banco</div></div>
+    </div></div>
+
+    <div class="scene clip" id="s13" data-start="279.25" data-duration="21.42" data-track-index="1"><div class="in" id="s13in">
+      <div class="kicker">Regra prática</div>
+      <h2>Use chave de idempotência em operações que criam ou cobram.</h2>
+      <div id="s13a" class="item" style="margin-top:26px"><span class="check c-purple">+</span>Criar pedido ou cadastro</div>
+      <div id="s13b" class="item" style="margin-top:28px"><span class="check c-purple">+</span>Cobrar pagamento</div>
+      <div id="s13c" class="item" style="margin-top:28px"><span class="check c-blue">✓</span>Deixe o banco garantir: UNIQUE + transação</div>
+    </div></div>
+
+    <div class="scene clip" id="s14" data-start="300.67" data-duration="21.93" data-track-index="1"><div class="in" id="s14in">
+      <div class="kicker">Participe</div>
+      <h2>Qual card de duplicação você já enfrentou em produção?</h2>
+      <p id="s14p">Deixe nos comentários. E me diga quais temas você quer ver nos próximos vídeos.</p>
+      <div class="row" style="margin-top:56px"><span id="s14c" class="pill p-purple">Até a próxima</span></div>
+    </div></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const show = (sel, t, dur = 0.6, y = 26) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: dur, ease: "power3.out" }, t);
+    const hide = (sel, t, dur = 0.35) => tl.to(sel, { opacity: 0, duration: dur, ease: "power2.in" }, t);
+    const grow = (sel, t, dur = 0.6) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: dur, ease: "power2.out" }, t);
+    const pop = (sel, t, dur = 0.5) => tl.fromTo(sel, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: dur, ease: "back.out(1.6)" }, t);
+    const fadeIn = (sel, t, dur = 0.5) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: dur, ease: "power2.out" }, t);
+
+    // Cada cena: o conteúdo entra no início e sai antes do fim (os tempos vêm de work/cutlist.json e cues.json)
+    const scenes = [
+      ["s0", 0.2, 11.66], ["s1", 11.66, 27.51], ["s2", 27.51, 42.78], ["s3", 42.78, 58.69],
+      ["s4", 58.69, 68.79], ["s5", 68.79, 109.70], ["s6", 109.70, 131.04], ["s7", 131.10, 155.91],
+      ["s8", 155.91, 173.56], ["s9", 173.56, 214.70], ["s10", 214.70, 237.62], ["s11", 237.62, 258.64],
+      ["s12", 258.64, 279.25], ["s13", 279.25, 300.67], ["s14", 300.67, 322.6]
+    ];
+    scenes.forEach(([id, a, b]) => {
+      tl.fromTo(`#${id}in`, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, a);
+      if (id !== "s14") tl.to(`#${id}in`, { opacity: 0, duration: 0.35, ease: "power2.in" }, b - 0.35);
+    });
+
+    fadeIn("#tag", 0.4, 0.6);
+    tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: 322.6, ease: "none" }, 0);
+
+    // s0 intro
+    show("#s0a", 0.5, 0.7); show("#s0x", 1.1, 0.5); show("#s0b", 1.5, 0.7);
+    show("#s0p", 2.6, 0.6); pop("#s0c1", 4.0); pop("#s0c2", 4.5);
+
+    // s1 problema
+    show("#s1cli", 14.6, 0.6); grow("#s1ar1", 16.8, 0.6); show("#s1srv", 17.6, 0.6);
+    fadeIn("#s1wait", 18.4, 0.4); show("#s1nr", 20.5, 0.6); pop("#s1again", 24.6, 0.5);
+
+    // s2 cobranças duplas
+    show("#s2c1", 27.9, 0.6); show("#s2c2", 28.9, 0.6); pop("#s2fix", 36.2, 0.5);
+
+    // s3 operação idempotente
+    show("#s3a", 43.2, 0.6); show("#s3b", 53.0, 0.6); show("#s3c", 56.0, 0.6);
+
+    // s4 elevador: contador de cliques e subida única
+    const cnt = { v: 0 };
+    tl.to(cnt, { v: 10, duration: 4.5, ease: "none", onUpdate: () => { document.getElementById("s4count").textContent = String(Math.round(cnt.v)); } }, 59.6);
+    tl.fromTo("#s4lift", { y: 0 }, { y: -400, duration: 1.1, ease: "power2.inOut" }, 64.6);
+    pop("#s4res", 66.2, 0.5);
+
+    // s5 fluxo da chave
+    show("#s5r1", 69.0, 0.6); pop("#s5q", 74.5, 0.5);
+    show("#s5no", 78.0, 0.6); show("#s5yes", 86.0, 0.6);
+    show("#s5r2", 86.1, 0.6); pop("#s5rep", 98.0, 0.5);
+
+    // s6 concorrência
+    show("#s6r1", 110.2, 0.6); show("#s6r2", 110.7, 0.6);
+    fadeIn("#s6arrows", 113.0, 0.6); show("#s6db", 127.0, 0.7);
+
+    // s7 exemplo do saldo
+    show("#s7bal", 133.0, 0.7); show("#s7w1", 143.9, 0.6); show("#s7w2", 144.3, 0.6);
+    fadeIn("#s7note", 149.0, 0.6);
+
+    // s8 comparação
+    show("#s8bad", 156.3, 0.7); show("#s8good", 166.0, 0.7);
+
+    // s9 unique
+    show("#s9r1", 194.5, 0.6); show("#s9r2", 197.5, 0.6); fadeIn("#s9p", 203.0, 0.6);
+
+    // s10 serialização
+    show("#s10a", 215.5, 0.6); show("#s10b", 221.0, 0.6); show("#s10db", 222.0, 0.6);
+    fadeIn("#s10p", 229.0, 0.6);
+
+    // s11 transação atômica
+    fadeIn("#s11box", 239.5, 0.6); show("#s11ok", 248.0, 0.6); show("#s11fail", 251.0, 0.6);
+
+    // s12 recapitulando
+    show("#s12a", 259.5, 0.7); show("#s12b", 268.0, 0.7);
+
+    // s13 regra prática
+    show("#s13a", 280.5, 0.6); show("#s13b", 285.0, 0.6); show("#s13c", 290.0, 0.6);
+
+    // s14 fechamento
+    fadeIn("#s14p", 304.0, 0.6); pop("#s14c", 314.0, 0.5);
+
+    window.__timelines["main"] = tl;
+  </script>
+</div>
+</body>
+</html>

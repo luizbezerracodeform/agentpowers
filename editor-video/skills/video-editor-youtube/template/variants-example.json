@@ -1,0 +1,8 @@
+[
+  {"name": "A", "headline": [["DUAS", "#18181C"], ["COBRANÇAS", "#CF4A4A"]],
+   "card": ["Cliente", "API", "Banco"], "chip": ["UNIQUE na chave", "cobrou 1x só ✓"]},
+  {"name": "B", "headline": [["CLICOU 2x?", "#CF4A4A"], ["IDEMPOTÊNCIA", "#6F55C7"]],
+   "pill": "em APIs de pagamento"},
+  {"name": "C", "headline": [["CONCORRÊNCIA", "#2B78C9"], ["explicada", "#18181C"]],
+   "pill": "idempotência × concorrência"}
+]

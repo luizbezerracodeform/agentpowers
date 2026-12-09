@@ -1,0 +1,10 @@
+Oi! Quero montar um editor de vídeo com você neste computador. Fale comigo em português simples. Antes de instalar qualquer coisa, me mostre o que vai instalar e espere meu ok.
+
+Confira se eu já tenho o FFmpeg, o whisper.cpp (comando whisper-cli), o Node.js 22 ou mais novo e as skills do HyperFrames. Se faltar, instale pelo método oficial de cada um, seguindo a documentação oficial:
+
+- **FFmpeg:** https://ffmpeg.org/download.html (código em https://github.com/FFmpeg/FFmpeg)
+- **whisper.cpp:** https://github.com/ggml-org/whisper.cpp (os modelos ficam em https://huggingface.co/ggerganov/whisper.cpp)
+- **Node.js:** versão 22 ou mais nova (o HyperFrames precisa): https://nodejs.org/en/download
+- **HyperFrames**, para legenda e animação (gratuito, código aberto): https://github.com/heygen-com/hyperframes e documentação em https://hyperframes.heygen.com/quickstart. Instale as skills oficiais, como manda o README. Não precisa instalar o Chrome: o HyperFrames baixa o navegador sem tela sozinho na primeira renderização.
+
+Não rode script de terceiros sem me mostrar antes. Não use sudo nem peça senha de administrador sem me explicar antes. Quando terminar, me mostre a versão de cada um.

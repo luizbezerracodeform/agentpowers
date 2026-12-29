@@ -1,0 +1,65 @@
+name: Task / Chore
+description: Tarefa técnica interna sem impacto direto no usuário final (refactor, build, ci, docs, chore)
+title: "[<PREFIXO>] "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use esta opção para tarefas técnicas: refatorações, atualização de dependências, melhorias de CI/CD, documentação técnica, etc.
+
+        **Título:** `[<PREFIXO>] <descrição>`, até 72 caracteres, sem ponto final. O prefixo é o produto: `[LW]` Lumia Work, `[LC]` Lumia Chat, `[LD]` Lumia Docs (documentação do repositório), `[PLT]` Plataforma ou `[BILL]` cobrança. O tipo fica só na label.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo de tarefa
+      options:
+        - refactor — refatoração interna
+        - build — dependências e sistema de build
+        - ci — pipelines e automação
+        - docs — documentação
+        - test — cobertura de testes
+        - chore — manutenção geral
+        - perf — melhoria de performance
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Serviço afetado
+      options:
+        - lumia-frontend
+        - lumia-auth
+        - lumia-landing-page
+        - lumia-backend
+        - lumia-document-processing
+        - pagamentos-backend
+        - iam-control-plane
+        - lumia-agents
+        - lumia-sandbox-manager
+        - lumia-tool-runner
+        - infra / ci
+        - monorepo
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      description: O que precisa ser feito e por quê?
+      placeholder: "Atualizar a dependência X de v2 para v3 para aproveitar Y e corrigir Z..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: Como saberemos que a tarefa está concluída?
+      placeholder: |
+        - [ ] Dependência atualizada
+        - [ ] Testes passando
+        - [ ] Sem regressões observadas

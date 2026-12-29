@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Cada commit toca no máximo um serviço versionado (o release-please roteia por path).
+set -euo pipefail
+. "$(dirname "$0")/conventions.sh"
+
+# Merge commit cruza serviços por natureza; o CI o ignora.
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+
+services=$(git diff --cached --name-only | services_of)
+if has_many "$services"; then
+  {
+    echo "Este commit toca mais de um serviço versionado:"
+    sed 's/^/  /' <<<"$services"
+    echo
+    echo "Separe por serviço: um commit para cada. Detalhes: docs/engenharia/deploy/release-please.md"
+  } >&2
+  exit 1
+fi

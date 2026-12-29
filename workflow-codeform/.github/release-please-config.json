@@ -1,0 +1,155 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "9c2bd434674997d71c3cb3e0dda12f0ef8bad270",
+  "include-component-in-tag": true,
+  "include-v-in-tag": true,
+  "tag-separator": "/",
+  "separate-pull-requests": false,
+  "group-pull-request-title-pattern": "chore(release): release ${branch}",
+  "changelog-sections": [
+    {
+      "type": "feat",
+      "section": "Features"
+    },
+    {
+      "type": "fix",
+      "section": "Bug Fixes"
+    },
+    {
+      "type": "perf",
+      "section": "Performance"
+    },
+    {
+      "type": "revert",
+      "section": "Reverts"
+    },
+    {
+      "type": "refactor",
+      "section": "Code Refactoring"
+    },
+    {
+      "type": "build",
+      "section": "Build System"
+    },
+    {
+      "type": "ci",
+      "section": "Continuous Integration",
+      "hidden": true
+    },
+    {
+      "type": "docs",
+      "section": "Documentation",
+      "hidden": true
+    },
+    {
+      "type": "test",
+      "section": "Tests",
+      "hidden": true
+    },
+    {
+      "type": "chore",
+      "section": "Maintenance",
+      "hidden": true
+    }
+  ],
+  "packages": {
+    "apps/lumia-auth": {
+      "component": "lumia-auth",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "apps/lumia-frontend": {
+      "component": "lumia-frontend",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "apps/lumia-landing-page": {
+      "component": "lumia-landing-page",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "services/iam-control-plane": {
+      "component": "iam-control-plane",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "services/lumia-backend": {
+      "component": "lumia-backend",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "services/lumia-agents": {
+      "component": "lumia-agents",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "services/lumia-document-processing": {
+      "component": "lumia-document-processing",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "services/pagamentos-backend": {
+      "component": "pagamentos-backend",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "runtimes/lumia-sandbox-manager-go": {
+      "component": "lumia-sandbox-manager",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "runtimes/lumia-tool-runner-go": {
+      "component": "lumia-tool-runner",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "runtimes/lumia-sandbox-exec": {
+      "component": "lumia-sandbox-exec",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    },
+    "infra/litellm": {
+      "component": "litellm",
+      "release-type": "simple",
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "VERSION",
+      "initial-version": "0.0.0",
+      "bump-minor-pre-major": true
+    }
+  },
+  "initial-version": "0.0.0",
+  "bump-minor-pre-major": true
+}

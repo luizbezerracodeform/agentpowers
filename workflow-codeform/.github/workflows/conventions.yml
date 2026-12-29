@@ -1,0 +1,169 @@
+name: Conventions
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+    branches: [main, development]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate PR title and per-commit scope
+    runs-on: self-hosted
+    timeout-minutes: 15
+    steps:
+      - name: Validate conventions
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const allowedTypes = [
+              'feat',
+              'fix',
+              'docs',
+              'test',
+              'refactor',
+              'perf',
+              'build',
+              'ci',
+              'chore',
+              'revert',
+            ];
+
+            // Caminho -> servico versionado. O release-please roteia por PATH:
+            // cada COMMIT deve tocar no maximo UM destes prefixos.
+            const servicePaths = {
+              'apps/lumia-frontend': 'lumia-frontend',
+              'apps/lumia-auth': 'lumia-auth',
+              'apps/lumia-landing-page': 'lumia-landing-page',
+              'services/lumia-backend': 'lumia-backend',
+              'services/lumia-document-processing': 'lumia-document-processing',
+              'services/pagamentos-backend': 'pagamentos-backend',
+              'services/iam-control-plane': 'iam-control-plane',
+              'services/lumia-agents': 'lumia-agents',
+              'runtimes/lumia-sandbox-manager-go': 'lumia-sandbox-manager',
+              'runtimes/lumia-tool-runner-go': 'lumia-tool-runner',
+              'runtimes/lumia-sandbox-exec': 'lumia-sandbox-exec',
+              'infra/litellm': 'litellm',
+            };
+
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.setFailed('Este workflow deve rodar em pull_request.');
+              return;
+            }
+
+            const branchName = pr.head.ref;
+            const title = pr.title;
+            const typePattern = allowedTypes.join('|');
+            const releasePleaseTitle = /^chore\(release\): release [\w-./]+$/;
+            // Qualquer titulo que comece como conventional commit (com ou sem scope).
+            // Em B2 o titulo do PR DEVE ser NAO-convencional: o merge commit herda o
+            // titulo do PR; se for convencional, vira uma entrada de changelog atribuida
+            // a todos os arquivos do merge (multi-servico) -> poluicao.
+            const conventionalTitle = new RegExp(`^(${typePattern})(\\([^)]*\\))?!?:\\s`);
+
+            // Release PR do release-please: nao validamos (o bot controla).
+            const isReleasePr =
+              releasePleaseTitle.test(title) || /^release-please--/.test(branchName);
+            if (isReleasePr) {
+              core.info(`Release PR detectada (${title}); pulando validacoes.`);
+              return;
+            }
+
+            const errors = [];
+
+            // 1) Titulo do PR DEVE ser NAO-convencional (B2).
+            if (conventionalTitle.test(title)) {
+              errors.push([
+                `Titulo de PR invalido: ${title}`,
+                'O titulo do PR deve ser NAO-convencional (rotulo livre), ex.: "Backbone realtime F9-F16".',
+                'Motivo: o merge commit herda o titulo do PR; um titulo convencional vira uma',
+                'entrada de changelog atribuida a TODOS os servicos tocados (poluicao).',
+                'Os COMMITS continuam conventional (type(scope): ...); o titulo do PR, nao.',
+                'Detalhes: docs/engenharia/deploy/release-please.md',
+              ].join('\n'));
+            }
+
+            // 2) Cada COMMIT toca no maximo 1 servico (release-please roteia por path).
+            // Arquivos gerenciados/cross-cutting nao contam (nao geram changelog).
+            const isNonServiceSourceFile = (name) => {
+              const base = name.split('/').pop();
+              return (
+                base === 'CHANGELOG.md' ||
+                base === 'VERSION' ||
+                base === '.gitignore' ||
+                base === '.env' ||
+                base.startsWith('.env.')
+              );
+            };
+            const servicesOf = (fileNames) => {
+              const s = new Set();
+              for (const name of fileNames) {
+                if (isNonServiceSourceFile(name)) continue;
+                for (const [prefix, service] of Object.entries(servicePaths)) {
+                  if (name === prefix || name.startsWith(prefix + '/')) {
+                    s.add(service);
+                    break;
+                  }
+                }
+              }
+              return s;
+            };
+
+            const commits = await github.paginate(github.rest.pulls.listCommits, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+
+            const COMMIT_SCAN_CAP = 100;
+            if (commits.length > COMMIT_SCAN_CAP) {
+              core.warning(
+                `PR com ${commits.length} commits (> ${COMMIT_SCAN_CAP}); pulando a verificacao por-commit.`,
+              );
+            } else {
+              const mixed = [];
+              for (const c of commits) {
+                // Merge commits (ex.: sync de development na branch de feature) tem diff
+                // que cruza servicos por natureza; sao ignorados pelo release-please
+                // (titulo nao-convencional), logo tambem sao ignorados aqui.
+                if ((c.parents || []).length > 1) continue;
+                const detail = await github.rest.repos.getCommit({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: c.sha,
+                });
+                const cs = servicesOf((detail.data.files || []).map((f) => f.filename));
+                if (cs.size > 1) {
+                  mixed.push(
+                    `  ${c.sha.slice(0, 9)} [${[...cs].sort().join(', ')}] ${(c.commit.message || '').split('\n')[0]}`,
+                  );
+                }
+              }
+              if (mixed.length > 0) {
+                errors.push([
+                  'Estes commits tocam mais de um servico versionado:',
+                  ...mixed,
+                  '',
+                  'Cada commit deve tocar 1 servico (o release-please roteia por path).',
+                  'Separe por servico: ex. 1 commit feat(lumia-backend): ... e 1 commit feat(lumia-frontend): ...',
+                  'Detalhes: docs/engenharia/deploy/release-please.md',
+                ].join('\n'));
+              }
+            }
+
+            if (errors.length > 0) {
+              core.setFailed(errors.join('\n\n'));
+              return;
+            }
+
+            core.info(`Titulo nao-convencional: ${title}`);
+            core.info(`Commits verificados: ${commits.length} (cada um <= 1 servico)`);

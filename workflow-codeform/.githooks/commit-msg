@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# O commit segue type(scope): descrição (o release-please gera o changelog a partir dele).
+set -euo pipefail
+. "$(dirname "$0")/conventions.sh"
+
+subject=$(head -n 1 "$1")
+if ! valid_subject "$subject"; then
+  {
+    echo "Mensagem fora do padrão: $subject"
+    echo "Use type(scope): descrição, com type em: ${COMMIT_TYPES//|/, }."
+  } >&2
+  exit 1
+fi

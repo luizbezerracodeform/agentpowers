@@ -1,0 +1,28 @@
+name: História (sub-issue)
+description: Acompanhamento de uma História de sprint, vinculada à issue pai
+title: "[<PREFIXO>] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sub-issue só para acompanhamento: o `SPRINT_NN_*.md` é a fonte de verdade.
+
+        **Título:** `[<PREFIXO>] <título da história>`, com `<PREFIXO>` copiado do título da issue pai (ex.: `[LW]`, `[LC]`, `[LD]`).
+
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+      description: Caminho do `SPRINT_NN_*.md` que contém a História.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: Os critérios da História, em lista de verificação (`- [ ]`).
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true

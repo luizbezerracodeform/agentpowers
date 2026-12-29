@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Reaplica o que o CI cobra nos commits que ainda não estão em nenhum remoto: as convenções (conventions.yml) e o
+# `check:static` de cada serviço tocado, o mesmo script do `extra_check_command` do CI de cada serviço. Pega commits
+# feitos antes da instalação dos hooks, com --no-verify ou reescritos por rebase. O título do PR não-convencional só
+# existe depois do PR e continua com o CI.
+set -euo pipefail
+. "$(dirname "$0")/conventions.sh"
+
+zero=0000000000000000000000000000000000000000
+problems=""
+touched=""
+
+while read -r local_ref local_sha _ _; do
+  [ "$local_sha" = "$zero" ] && continue
+  branch=${local_ref#refs/heads/}
+  if [ "$branch" != "$local_ref" ] && ! valid_branch "$branch"; then
+    echo "Aviso: a branch '$branch' não segue <type>/<n>-<nome> (convenção do time, o push segue)." >&2
+  fi
+  for sha in $(git rev-list --no-merges "$local_sha" --not --remotes); do
+    found=$(check_commit "$sha")
+    if [ -n "$found" ]; then
+      problems+="$found"$'\n'
+    fi
+    touched+=$(git diff-tree --root --no-commit-id --name-only -r "$sha")$'\n'
+  done
+done
+
+for service in $(printf '%s' "$touched" | services_of); do
+  found=$(check_static "$(service_path_of "$service")")
+  if [ -n "$found" ]; then
+    problems+="$found"$'\n'
+  fi
+done
+
+if [ -n "$problems" ]; then
+  {
+    echo "Push bloqueado: isto não passaria no CI."
+    printf '%s' "$problems"
+    echo
+    echo "Cada commit: type(scope): descrição e no máximo um serviço (docs/engenharia/deploy/release-please.md); cada"
+    echo "serviço tocado: npm run check:static limpo."
+  } >&2
+  exit 1
+fi

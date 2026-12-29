@@ -1,0 +1,75 @@
+name: Feature Request
+description: Proponha uma nova funcionalidade ou melhoria
+title: "[<PREFIXO>] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descreva a funcionalidade que você precisa e o problema que ela resolve.
+
+        **Título:** `[<PREFIXO>] <descrição>`, até 72 caracteres, sem ponto final. O prefixo é o produto: `[LW]` Lumia Work (espaços, board, work items, filtros, workflows, screens), `[LC]` Lumia Chat (conversas, respostas e anexos do chat), `[LD]` Lumia Docs (documentação do repositório), `[PLT]` Plataforma (o que cruza os produtos: infra, segurança, contratos comuns) ou `[BILL]` cobrança. O tipo fica só na label.
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Serviço afetado
+      description: Qual pacote ou serviço seria impactado?
+      options:
+        - lumia-frontend
+        - lumia-auth
+        - lumia-landing-page
+        - lumia-backend
+        - lumia-document-processing
+        - pagamentos-backend
+        - iam-control-plane
+        - lumia-agents
+        - lumia-sandbox-manager
+        - lumia-tool-runner
+        - infra / ci
+        - monorepo
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou necessidade
+      description: Qual dor ou limitação essa funcionalidade resolve? Descreva o contexto.
+      placeholder: "Hoje não é possível X, o que faz com que os usuários precisem Y manualmente..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução proposta
+      description: Como você imagina que isso deveria funcionar?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: Lista de verificação (`- [ ]`) do que precisa ser verdade para a issue estar concluída.
+      placeholder: |
+        - [ ] ...
+
+  - type: textarea
+    id: attention
+    attributes:
+      label: Pontos de atenção
+      description: O que o estudo da codebase encontrou (riscos, dívidas, fora do escopo).
+
+  - type: textarea
+    id: solutions
+    attributes:
+      label: Possíveis soluções
+      description: Há outras formas de resolver o problema? O trade-off de cada uma e por que a proposta é preferível.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Mockups, referências, dependências com outras issues ou features.

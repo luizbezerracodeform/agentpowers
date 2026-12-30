@@ -8,4 +8,4 @@ TDD protege comportamento isolável e correções de bugs: escreva um teste que 
 
 ![Ciclo de TDD](tdd-animacao.svg)
 
-Testes focados e sequenciais durante implementação, usando o lock compartilhado via .claude/scripts/with-test-lock.sh. Suíte completa durante validação de entrega/CI, com autorização para verificações pesadas. Confirme os comandos do projeto e [guia de testes](../../../../.claude/references/execucao-de-testes.md). Check após a última edição, sem declarar sucesso se não executou. Em lógica crítica, avaliar mutação escopada e integração segura.
+Testes focados e sequenciais durante implementação, usando o lock compartilhado via .claude/scripts/executar-testes-com-lock.sh. Suíte completa durante validação de entrega/CI, com autorização para verificações pesadas. Confirme os comandos do projeto e [guia de testes](../../../../.claude/references/execucao-de-testes.md). Check após a última edição, sem declarar sucesso se não executou. Em lógica crítica, avaliar mutação escopada e integração segura.

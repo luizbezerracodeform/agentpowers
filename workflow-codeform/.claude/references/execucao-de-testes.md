@@ -8,4 +8,4 @@
 | Configuração ou documentação | Verifique se a configuração carrega ou se a documentação descreve o comportamento real. |
 | Entrega de código | Use lint, checagem de tipos e regressão conforme o projeto. Registre o resultado depois da última alteração. |
 
-Procure os comandos nas instruções do projeto, nos manifestos e no CI. Use ambientes isolados e dados sintéticos. Se vários worktrees compartilharem recursos de teste, use `.claude/scripts/with-test-lock.sh` com o runner serial, ou o mecanismo equivalente do projeto. Obtenha autorização para ações sensíveis e respeite a política de verificações pesadas.
+Procure os comandos nas instruções do projeto, nos manifestos e no CI. Use ambientes isolados e dados sintéticos. Se vários worktrees compartilharem recursos de teste, use `.claude/scripts/executar-testes-com-lock.sh` com o runner serial, ou o mecanismo equivalente do projeto. Obtenha autorização para ações sensíveis e respeite a política de verificações pesadas.

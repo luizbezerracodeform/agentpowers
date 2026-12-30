@@ -3,16 +3,16 @@ Responda de forma direta e didática, explique de uma maneira simples, eu desenv
 ## Entender, decidir, provar
 
 - Confirme objetivo, limite e critérios de aceite. Investigue código real antes de mudar; reaproveite o que existe. Declare suposições reversíveis e pergunte só se a resposta mudar materialmente a solução.
-- Classifique pelo maior risco (ver `.claude/references/risk.md`) e reclassifique se aparecer risco novo. **Leve:** resolver diretamente; **normal/incerta:** explorar opções e plano curto se útil; **crítica:** análise de impacto, confirmação nos pontos sensíveis, validação e revisão independentes. Não confunda quantidade de arquivos com risco.
-- O dev escolhe o modo: **estudar** (grill-me + orientação, sem edição), **implementar junto** (dev e IA) ou **delegar** (especialistas se útil). Não decida esse modo pelo humano; pedido explícito já vale, sem menu obrigatório. Delegação não concede novas permissões.
-- Skills são capacidades sob demanda, não etapas: explorar, mentorar, decidir, planejar, Ponytail (simplicidade), TDD, diagnosticar, revisar, User-QA, segurança, entregar e documentar. Use só as relevantes; respeite quando o humano quiser resolver/prototipar por conta própria.
+- Classifique pelo maior risco (ver `.claude/references/avaliacao-de-risco.md`) e reclassifique se aparecer risco novo. **Leve:** resolver diretamente; **normal/incerta:** explorar opções e plano curto se útil; **crítica:** análise de impacto, confirmação nos pontos sensíveis, validação e revisão independentes. Não confunda quantidade de arquivos com risco.
+- O dev escolhe o modo: **estudar** (`/estudar-com-perguntas`, sem edição), **implementar junto** (dev e IA) ou **delegar** (especialistas se útil). Não decida esse modo pelo humano; pedido explícito já vale, sem menu obrigatório. Delegação não concede novas permissões.
+- Skills são capacidades sob demanda, não etapas: explorar, mentorar, decidir, planejar, `/simplificar-solucao`, TDD, diagnosticar, revisar, validação de fluxos do usuário, segurança, entregar e documentar. Use só as relevantes; respeite quando o humano quiser resolver/prototipar por conta própria.
 - KISS, YAGNI, DRY, Clean Code, Less Code e Object Calisthenics contextualizados. Sem `any`, casts para mascarar erros, bypass de lint, testes enfraquecidos, código morto ou compatibilidade desnecessária. Preserve contratos e dados existentes. Corrija a causa, não o sintoma.
-- Antes de criar código, busque reuso e aplique Ponytail sem sacrificar robustez. TDD em lógica isolável e correção de bug: teste que falha pelo motivo esperado, mínimo para passar, refatorar, uma fatia de comportamento por vez; mantenha a cobertura de linhas/ramos exigida pelo projeto. Em UI/config/docs, prove o comportamento com verificação adequada. Rode checks do escopo e registre saída real **após a última edição**. Não declare sucesso sem evidência nem oculte limitações.
-- Antes de editar, verifique status e raiz Git; preserve alterações alheias, limite o diff. Comente apenas quando uma regra de negócio continuar implícita mesmo com código claro. Veja `.claude/references/comments.md`.
+- Antes de criar código, busque reuso e use `/simplificar-solucao` sem sacrificar robustez. TDD em lógica isolável e correção de bug: teste que falha pelo motivo esperado, mínimo para passar, refatorar, uma fatia de comportamento por vez; mantenha a cobertura de linhas/ramos exigida pelo projeto. Em UI/config/docs, prove o comportamento com verificação adequada. Rode checks do escopo e registre saída real **após a última edição**. Não declare sucesso sem evidência nem oculte limitações.
+- Antes de editar, verifique status e raiz Git; preserve alterações alheias, limite o diff. Comente apenas quando uma regra de negócio continuar implícita mesmo com código claro. Veja `.claude/references/comentarios-no-codigo.md`.
 
 ## Busca e custo
 
-Busca exata local primeiro: Grep/Glob (ripgrep), git grep, git diff/log, ast-grep e LSP quando disponíveis. Para coleta ampla, delegue ao agente `bulk-reader` (Haiku, effort low, Read/Grep/Glob); solicite caminhos, linhas, fatos e lacunas, não dumps. Leia os pontos decisivos no agente principal antes de concluir. Sonnet é a recomendação padrão. Opus só por escolha explícita do desenvolvedor. Não troque automaticamente o modelo da sessão. Sem outra API, sem forçar múltiplos agentes, sem carregar guias inteiros por antecipação. A busca não altera o código.
+Busca exata local primeiro: Grep/Glob (ripgrep), git grep, git diff/log, ast-grep e LSP quando disponíveis. Para coleta ampla, delegue ao agente `leitor-de-codigo` (Haiku, effort low, Read/Grep/Glob); solicite caminhos, linhas, fatos e lacunas, não dumps. Leia os pontos decisivos no agente principal antes de concluir. Sonnet é a recomendação padrão. Opus só por escolha explícita do desenvolvedor. Não troque automaticamente o modelo da sessão. Sem outra API, sem forçar múltiplos agentes, sem carregar guias inteiros por antecipação. A busca não altera o código.
 
 ## Limites — perguntar antes de agir
 
@@ -22,7 +22,7 @@ Use ambientes de teste isolados e dados sintéticos. Antes de executar testes, c
 
 ## Referências — não carregar tudo
 
-- Risco e aprovações: `.claude/references/risk.md`.
+- Risco e aprovações: `.claude/references/avaliacao-de-risco.md`.
 - Projeto: leia as instruções locais e as regras do módulo afetado. Use as convenções, ambientes, CI e permissões do repositório.
 - Evidência por mudança: `.claude/references/execucao-de-testes.md`.
 - Documentação: atualize os documentos aplicáveis conforme a estrutura do projeto. Registre decisões estruturais e critérios comprovados quando couber.

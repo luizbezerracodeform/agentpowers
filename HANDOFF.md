@@ -21,7 +21,7 @@ O Codex é usado para continuar o desenvolvimento da metodologia; o runtime pret
 - SHA-256 do ZIP entregue: `f75b2a7f63fc0722a3da8492d31f2fa3bb15691385c599e16da6ce6193cf7e16`.
 - Base do snapshot original: árvore main `3f14911b6062762077f8d6430ac40c335b1ed739`. A primeira proposta v3 foi atualizada a partir desse snapshot; **não houve novo fetch na última revisão**.
 - A proposta anterior v3 tinha 12 skills e três agentes; a atual tem 15 skills, oito agentes e seis comandos, após restaurar papéis originais e incluir novas capacidades.
-- Os arquivos `README.md`, `MIGRACAO.md`, `VALIDACAO.md` e `docs/engenharia/metodology/fluxo-de-trabalho/fluxo-com-skills-e-commands.md` descrevem instalação, migração, evidências e fluxo.
+- Os arquivos `README.md`, `MIGRATION.md`, `VALIDATION.md` e `docs/engenharia/metodology/fluxo-de-trabalho/fluxo-com-skills-e-commands.md` descrevem instalação, migração, evidências e fluxo.
 - O desenho conceitual também foi discutido em uma sessão colaborativa do Excalidraw. O fluxo abaixo consolida as decisões mais recentes; não é necessário acessar a sala para continuar.
 - **Não houve commit, push, alteração do repositório remoto nem deploy.** A v3 ainda é proposta para revisão/piloto, não uma versão já implantada.
 - O snapshot é da metodologia, não dos serviços do Lumia. O monorepo real e as instruções locais de cada módulo precisam ser consultados para migração. Outros diretórios do Agentpowers ficam fora do escopo.
@@ -142,7 +142,7 @@ O agente principal decide quais capacidades técnicas são necessárias, confere
 - Sem commit, push, merge, publicação de issue ou PR sem autorização expressa correspondente. Branch parte de development, padrão `<tipo>/<n>-<slug>`, Conventional Commits (um serviço por commit), PR com merge commit conforme política. Nunca push direto em main/development.
 - GCS compartilhado entre dev/homolog/prod é **read-only**, inclusive scripts, testes e workers. Nunca ativar `RECONCILE_ORPHANS_APPLY`. Integração só em ambiente isolado/emulador. Nunca testar em dados reais.
 - TDD para lógica isolável/bugs, cobertura de 100% de linhas/ramos da lógica isolável nova/tocada no Lumia, com asserções de comportamento. UI/config/docs: evidência adequada, não teste artificial.
-- Testes focados, sequenciais, runner serial, lock comum entre worktrees/lanes/agentes. `.claude/scripts/executar-testes-com-lock.sh <comando> [args]` usa o Git common-dir e é compatível com o lock da v2. Não remover lock preso sem consultar. Suíte completa na validação de entrega/CI; checks pesados do lumia-backend só com autorização. Mutação escopada em lógica crítica, conforme política; QA manual de UI quando pertinente.
+- Testes focados, sequenciais, runner serial, lock comum entre worktrees/lanes/agentes. `scripts/with-test-lock.sh <comando> [args]` usa o Git common-dir e é compatível com o lock da v2. Não remover lock preso sem consultar. Suíte completa na validação de entrega/CI; checks pesados do lumia-backend só com autorização. Mutação escopada em lógica crítica, conforme política; QA manual de UI quando pertinente.
 - Só declarar pronto após executar checks relevantes depois da última alteração e apresentar saída/exit code. Falhas preexistentes e verificações não executadas devem ficar explícitas. Não aprovar PR com bloqueantes.
 - Preservar docs/features, docs/sprints e documentação consumida pelo site. Seguir templates/guia de nomes de `docs/README.md`; só marcar sprint/tarefa com evidência. Não inventar sprint em tarefa trivial.
 - Hooks e instruções de agente não substituem IAM, permissões reais, CI e regras GitHub; validar guardrails no ambiente real.
@@ -170,21 +170,21 @@ Medir v2 vs v3 em piloto: tokens de entrada/saída/cache quando disponíveis, ut
 - Testes originais do guard (GCS, RECONCILE_ORPHANS_APPLY, Git push e convenções) e extras (payload inválido, push protegido) passaram.
 - Teste do lock passou para aquisição/liberação em sucesso e falha e preservação do exit code.
 - Sintaxe Bash/Python e integridade ZIP verificadas; permissões executáveis preservadas.
-- **Não validado:** Claude Code real, invocação de skills/agentes/modelos/effort, Orca real, consumo da franquia, CI e testes do Lumia, comportamento em demandas reais. Ver `VALIDACAO.md`.
+- **Não validado:** Claude Code real, invocação de skills/agentes/modelos/effort, Orca real, consumo da franquia, CI e testes do Lumia, comportamento em demandas reais. Ver `VALIDATION.md`.
 
 ## 11. Próximo trabalho no Codex (ordem recomendada, não autorização para publicar)
 
-1. Leia este handoff, instruções AGENTS.md/CLAUDE.md no workspace, README.md, MIGRACAO.md e VALIDACAO.md e confirme qual é o repositório e a branch atual.
+1. Leia este handoff, instruções AGENTS.md/CLAUDE.md no workspace, README/MIGRATION/VALIDATION e confirme qual é o repositório e a branch atual.
 2. Extraia o ZIP em uma pasta de comparação, sem sobrescrever a árvore do repo. Confira os arquivos ocultos e compare com a versão atual da conta de trabalho; verificar também diferenças do Lumia real quando acessível.
 3. Faça uma revisão crítica de compatibilidade e completude: quais guardrails v2 desapareceram sem decisão? Há conflitos entre regras/agentes/docs? Os agentes filhos recebem o contrato, permissões e contexto necessários? Os comandos continuam opcionais? O lock cobre os caminhos reais? A migração evita remover configurações/docs locais? A documentação está coerente com o que será executado?
 4. Confira os SKILL.md upstream pertinentes e licenças caso seja necessário importar material; não instalar plugins externos nem duplicar instruções. Valide a sintaxe/semântica das configurações na documentação atual do Claude Code. Preserve as adaptações acordadas.
 5. Mostre diferenças, bloqueantes, recomendações priorizadas e o menor plano de correção. Confirme decisões materiais com Luiz; edições locais somente quando solicitadas e no escopo. Não criar commit, push ou PR sem autorização específica.
 6. Após revisão, rodar os checks do pacote:
    ```bash
-   bash .claude/hooks/proteger-operacoes-git.test.sh
-   bash .claude/hooks/proteger-operacoes-git-entrada-invalida.test.sh
-   python3 .claude/scripts/validar-workflow.py
-   bash .claude/scripts/executar-testes-com-lock.test.sh
+   bash .claude/hooks/guard.test.sh
+   bash .claude/hooks/guard-extra.test.sh
+   python3 scripts/validate-agentpowers.py
+   bash scripts/with-test-lock.test.sh
    ```
    Pré-requisitos: Bash, Git, jq, Python 3 + PyYAML. Não instalar dependência nova sem decisão.
 7. Fazer piloto no Lumia em branch/ambiente de teste autorizado: estudo sem edição; bug leve com TDD direto; demanda delegada frontend/backend; User-QA de UI; auth/dados com STOP e revisão independente; entrega com docs e evidência. Verificar /agents, /skills e comandos reais, consumo e qualidade.

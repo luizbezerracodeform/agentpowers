@@ -1,6 +1,6 @@
 # Motion — o modelo
 
-Um motion é uma animação curta que explica **um processo** na página de documentação. Os modelos são `docs/conceitos/backfill-animacao.svg` (gerado por [`motion/backfill_animacao.py`](motion/backfill_animacao.py)), o do TDD ([`motion/tdd_animacao.py`](motion/tdd_animacao.py)) e o da página do fluxo de trabalho ([`motion/fluxo_de_trabalho_animacao.py`](motion/fluxo_de_trabalho_animacao.py)). Faça outros **na mesma pegada**.
+Um motion é uma animação curta que explica **um processo** na página de documentação. Os modelos são `docs/conceitos/backfill-animacao.svg` (gerado por [`motion/backfill_animacao.py`](motion/backfill_animacao.py)), o do TDD ([`motion/tdd_animacao.py`](motion/tdd_animacao.py)). Faça outros **na mesma pegada**.
 
 ## Quando criar
 
@@ -16,7 +16,7 @@ Só se propõe motion quando **todos** os critérios valem:
 
 Fica **sem motion**: conteúdo de referência (campos, endpoints, configuração, enums), cadastros simples, correção de bug, mudança pequena, o que uma tabela ou um diagrama estático resolve, comportamento instável e infraestrutura com detalhe sensível. **Nunca** em correção de bug. No máximo **um** por página de conceito.
 
-**Onde a decisão fica registrada:** o plano declara na sprint `Motion: nenhum — <motivo>` ou `Motion: <assunto> (página: <caminho>)`, aprovado junto com o plano. Na hora de documentar, a skill reavalia contra o que ficou pronto e **pergunta** ao usuário antes de criar, dizendo o custo.
+**Onde a decisão fica registrada:** na conversa ou no plano já existente, se necessário. A skill avalia o comportamento confirmado e pergunta ao usuário antes de criar.
 
 ## O que é
 
@@ -67,7 +67,7 @@ As cenas do modelo, para você reaproveitar o que couber (o mínimo é abertura,
 
 ## Como fazer um novo
 
-1. Parta do gerador mais parecido: `backfill_animacao.py` (um objeto que muda, contador, cartões), `tdd_animacao.py` (um painel de testes que passa de vermelho a verde, ciclo em fases), ou `fluxo_de_trabalho_animacao.py` (vários assuntos numa página, um painel por assunto, com ligações entre colunas), ou `idempotencia_animacao.py` e `concorrencia_animacao.py` (um diagrama de requisições chegando a um recurso, com a cena de falha e a cena de sucesso lado a lado no tempo, e cartões de alternativas). Copie para `motion/<tema>_animacao.py`, importe as primitivas de [`motion/kit.py`](motion/kit.py) (`A`, `P`, `G`, `window`, `text`, a paleta, e os blocos prontos `arrow`, `pill`, `box`, `pop`, `show`, `heading`; o gerador define `kit.T`, a duração do ciclo) e troque o conteúdo das cenas e os tempos. O último já usa `kit.svg_open`, `kit.stage` e `kit.finish` para o cabeçalho, o palco e a escrita do arquivo.
+1. Parta do gerador mais parecido: `backfill_animacao.py` (um objeto que muda, contador, cartões), `tdd_animacao.py` (um painel de testes que passa de vermelho a verde, ciclo em fases), ou `idempotencia_animacao.py` e `concorrencia_animacao.py` (um diagrama de requisições chegando a um recurso, com a cena de falha e a cena de sucesso lado a lado no tempo, e cartões de alternativas). Copie para `motion/<tema>_animacao.py`, importe as primitivas de [`motion/kit.py`](motion/kit.py) (`A`, `P`, `G`, `window`, `text`, a paleta, e os blocos prontos `arrow`, `pill`, `box`, `pop`, `show`, `heading`; o gerador define `kit.T`, a duração do ciclo) e troque o conteúdo das cenas e os tempos. O último já usa `kit.svg_open`, `kit.stage` e `kit.finish` para o cabeçalho, o palco e a escrita do arquivo.
 2. Rode `python3 motion/<tema>_animacao.py <pasta-da-página>/<tema>-animacao.svg`.
 3. Versione o gerador junto com o motion: sem ele, não dá para atualizar depois.
 4. O que se repete entre geradores vai para o `kit.py`; o que é do assunto (a arte, os dados, os tempos) fica no gerador. Ao mexer no `kit.py`, regenere todos os motions e confira que os arquivos não mudaram (`cmp`).
